@@ -1,0 +1,297 @@
+/* =========================================================
+   AI 旅游问答助手 —— 全局悬浮窗
+   风格沿用「八桂」网站：墨绿主色 / 暖金点缀 / 米色底 / 衬线标题
+   ========================================================= */
+
+/* ---------- 悬浮气泡按钮（右下角） ---------- */
+.ai-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 80px;               /* 避开 back-top 按钮 */
+  z-index: 90;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(45, 106, 79, .35);
+  transition: transform .25s, background .25s, box-shadow .25s;
+}
+
+.ai-fab:hover {
+  transform: translateY(-3px);
+  background: var(--primary-light);
+  box-shadow: 0 10px 28px rgba(45, 106, 79, .45);
+}
+
+.ai-fab svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* 气泡上的小红点（未读提示，可选） */
+.ai-fab .ai-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid #fff;
+}
+
+/* ---------- 聊天窗口 ---------- */
+.ai-panel {
+  position: fixed;
+  right: 24px;
+  bottom: 144px;
+  z-index: 95;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  height: 520px;
+  max-height: calc(100vh - 180px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(31, 45, 39, .22);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px) scale(.96);
+  transform-origin: bottom right;
+  transition: opacity .28s, transform .28s, visibility .28s;
+}
+
+.ai-panel.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+/* 头部 */
+.ai-head {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff;
+}
+
+.ai-head .ai-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .18);
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, .3);
+}
+
+.ai-head .ai-title {
+  flex: 1;
+}
+
+.ai-head .ai-title b {
+  display: block;
+  font-family: var(--serif);
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+
+.ai-head .ai-title span {
+  font-size: 11px;
+  color: rgba(255, 255, 255, .85);
+  letter-spacing: 1px;
+}
+
+.ai-head .ai-close {
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  opacity: .8;
+  cursor: pointer;
+  padding: 4px;
+  transition: opacity .2s;
+}
+
+.ai-head .ai-close:hover {
+  opacity: 1;
+}
+
+/* 消息列表 */
+.ai-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--surface-2);
+}
+
+.ai-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ai-body::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 3px;
+}
+
+/* 单条消息 */
+.ai-msg {
+  display: flex;
+  gap: 8px;
+  max-width: 86%;
+}
+
+.ai-msg .bubble {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 机器人（左） */
+.ai-msg.bot {
+  align-self: flex-start;
+}
+
+.ai-msg.bot .bubble {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top-left-radius: 4px;
+  color: var(--ink);
+}
+
+/* 用户（右） */
+.ai-msg.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.ai-msg.user .bubble {
+  background: var(--primary);
+  color: #fff;
+  border-top-right-radius: 4px;
+}
+
+/* 正在输入的小点动画 */
+.ai-typing .dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: var(--faint);
+  animation: aiBlink 1.2s infinite;
+}
+
+.ai-typing .dot:nth-child(2) { animation-delay: .2s; }
+.ai-typing .dot:nth-child(3) { animation-delay: .4s; }
+
+@keyframes aiBlink {
+  0%, 60%, 100% { opacity: .25; }
+  30% { opacity: 1; }
+}
+
+/* 快捷提问按钮区 */
+.ai-quick {
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+
+.ai-quick button {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all .2s;
+}
+
+.ai-quick button:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+/* 输入区 */
+.ai-input-wrap {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+
+.ai-input-wrap input {
+  flex: 1;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--surface-2);
+  outline: none;
+  transition: border-color .2s;
+}
+
+.ai-input-wrap input:focus {
+  border-color: var(--primary);
+}
+
+.ai-input-wrap .ai-send {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: filter .2s;
+}
+
+.ai-input-wrap .ai-send:hover {
+  filter: brightness(1.1);
+}
+
+.ai-input-wrap .ai-send svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- 移动端适配 ---------- */
+@media (max-width: 560px) {
+  .ai-panel {
+    right: 12px;
+    bottom: 130px;
+    width: calc(100vw - 24px);
+    height: 60vh;
+  }
+}

@@ -1,0 +1,251 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>八桂 · 广西</title>
+  <link rel="icon" href="../MATERIAL/favicon.png">
+  <meta name="description" content="广西，简称桂，南临北部湾，北接云贵高原。喀斯特峰林、漓江烟雨、壮乡歌圩，山水与人文在此交汇。">
+  <link rel="stylesheet" href="../CSS/common.css">
+  <link rel="stylesheet" href="../CSS/index.css">
+  <link rel="stylesheet" href="../CSS/ai-assistant.css">
+</head>
+
+<body>
+
+  <!-- 导航 -->
+  <header class="nav">
+    <a class="brand" href="index.html">
+      <img src="../MATERIAL/favicon.png" alt="八桂">
+      <span class="brand-txt"><b>八桂</b><span>Guangxi</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="active">首页</a>
+      <a href="city.html">城市篇</a>
+      <a href="scenery.html">风景篇</a>
+      <a href="culture.html">人文篇</a>
+      <a href="food.html">美食篇</a>
+      <a href="message.html">留言板</a>
+    </nav>
+    <a class="nav-cta" href="login.html">登录</a>
+    <button class="burger" id="burger"><i></i><i></i></button>
+  </header>
+
+  <div class="menu" id="menu">
+    <a href="index.html" class="active">首页</a>
+    <a href="city.html">城市篇</a>
+    <a href="scenery.html">风景篇</a>
+    <a href="culture.html">人文篇</a>
+    <a href="food.html">美食篇</a>
+    <a href="message.html">留言板</a>
+  </div>
+
+  <main>
+
+    <!-- 首屏：全屏轮播 -->
+    <section class="hero-slider" id="heroSlider">
+      <div class="slides">
+        <div class="slide active">
+          <img class="slide-img" src="../MATERIAL/01_桂林-漓江山水.jpg" alt="">
+        </div>
+      </div>
+
+      <!-- 图片说明文字：左下角 -->
+      <div class="slide-title">
+        <p>桂林-漓江山水</p>
+      </div>
+
+      <!-- 遮罩 -->
+      <div class="hero-mask"></div>
+
+      <!-- 文字叠加 -->
+      <div class="hero-text">
+        <p class="eyebrow">Guangxi · 中国南疆</p>
+        <h1 class="hero-title">广西，<em>山水之间</em></h1>
+        <p class="hero-sub">
+          南临北部湾，北接云贵高原。喀斯特峰林拔地而起，漓江烟雨穿行其间。
+          十二个世居民族在此生息，壮乡歌圩与铜鼓声中，是八桂大地的日常。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="scenery.html">探索山水</a>
+          <a class="btn btn-outline" href="culture.html">了解人文</a>
+        </div>
+      </div>
+
+      <button class="slider-arrow prev" id="sliderPrev">‹</button>
+      <button class="slider-arrow next" id="sliderNext">›</button>
+
+      <!-- 小圆点：底部居中 -->
+      <ul class="slider-dots" id="sliderDots">
+        <li class="active"></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+      </ul>
+    </section>
+
+    <!-- 广西速览 -->
+    <section class="overview">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-index">01 / 概览</span>
+          <h2>八桂<em>速览</em></h2>
+        </div>
+        <div class="overview-grid">
+          <div class="ov-card">
+            <h3>地理位置</h3>
+            <p>介于北纬 20°54′—26°24′，东经 104°28′—112°04′之间。
+              东连广东，南临北部湾并与海南隔海相望，西与云南毗邻，东北接湖南，西北靠贵州，西南与越南接壤。</p>
+          </div>
+          <div class="ov-card">
+            <h3>行 政区划</h3>
+            <p>下辖 14 个地级市：南宁、柳州、桂林、梧州、北海、防城港、钦州、
+              贵港、玉林、百色、贺州、河池、来宾、崇左。首府南宁市。</p>
+          </div>
+          <div class="ov-card">
+            <h3>地形地貌</h3>
+            <p>地处云贵高原东南边缘，两广丘陵西部。四周多被山地、高原环绕，
+              中部和南部多丘陵平地，呈盆地状，有"广西盆地"之称。</p>
+          </div>
+          <div class="ov-card">
+            <h3>气候</h3>
+            <p>属亚热带季风气候。南部濒临海洋，属海洋性季风气候。
+              气候温暖，热量丰富，降水丰沛，干湿季分明。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 四大篇章入口 -->
+    <section class="chapters">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-index">02 / 篇章</span>
+          <h2>走进<em>广西</em></h2>
+        </div>
+        <div class="ch-grid">
+          <a href="city.html" class="ch-card">
+            <div class="ch-img">
+              <img data-src="../MATERIAL/南宁.JPG" alt="城市">
+            </div>
+            <div class="ch-body">
+              <h3>城市篇</h3>
+              <p>南宁、桂林、柳州——首府、山水与工业重镇</p>
+              <span class="ch-arrow">→</span>
+            </div>
+          </a>
+          <a href="scenery.html" class="ch-card">
+            <div class="ch-img">
+              <img data-src="../MATERIAL/象鼻山.jpg" alt="风景">
+            </div>
+            <div class="ch-body">
+              <h3>风景篇</h3>
+              <p>象鼻山、德天瀑布、涠洲岛——山、水、海</p>
+              <span class="ch-arrow">→</span>
+            </div>
+          </a>
+          <a href="culture.html" class="ch-card">
+            <div class="ch-img">
+              <img data-src="../MATERIAL/三月三.jpg" alt="人文">
+            </div>
+            <div class="ch-body">
+              <h3>人文篇</h3>
+              <p>壮族三月三、壮族风情、瑶族服饰</p>
+              <span class="ch-arrow">→</span>
+            </div>
+          </a>
+          <a href="food.html" class="ch-card">
+            <div class="ch-img">
+              <img data-src="../MATERIAL/螺蛳粉.JPG" alt="美食">
+            </div>
+            <div class="ch-body">
+              <h3>美食篇</h3>
+              <p>螺蛳粉、桂林米粉、老友粉、五色糯米饭</p>
+              <span class="ch-arrow">→</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 数据滚动动画 -->
+    <section class="stats-sec">
+      <div class="wrap">
+        <div class="stats">
+          <div class="stat">
+            <strong>23.76万</strong>
+            <span>平方公里</span>
+          </div>
+          <div class="stat">
+            <strong>14</strong>
+            <span>地级市</span>
+          </div>
+          <div class="stat">
+            <strong>12</strong>
+            <span>世居民族</span>
+          </div>
+          <div class="stat">
+            <strong>5700万</strong>
+            <span>人口</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 页脚 -->
+  <footer>
+    <div class="foot-inner">
+      <div class="foot-info">
+        <a class="brand" href="index.html">
+          <img src="../MATERIAL/favicon.png" alt="八桂">
+          <span class="brand-txt"><b>八桂</b><span>Guangxi</span></span>
+        </a>
+        <p>南临北部湾，北接云贵。以喀斯特山水与多民族文化闻名于世。</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h4>导航</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="city.html">城市篇</a></li>
+            <li><a href="scenery.html">风景篇</a></li>
+            <li><a href="culture.html">人文篇</a></li>
+            <li><a href="food.html">美食篇</a></li>
+            <li><a href="message.html">留言板</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>账户</h4>
+          <ul>
+            <li><a href="login.html">登录</a></li>
+            <li><a href="register.html">注册</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-meta">
+      © <span id="footerYear">2026</span> 八桂 · 广西文旅
+    </div>
+  </footer>
+  uu
+  <button class="back-top" id="backTop">↑</button>
+
+  <script src="../JS/common.js"></script>
+
+  <script src="../JS/index.js"></script>
+  <script src="../JS/ai-assistant.js"></script>
+</body>
+
+</html>

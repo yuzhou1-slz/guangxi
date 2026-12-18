@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>美食篇 · 八桂广西</title>
+  <link rel="icon" href="../MATERIAL/favicon.png">
+  <link rel="stylesheet" href="../CSS/common.css">
+  <link rel="stylesheet" href="../CSS/food.css">
+  <link rel="stylesheet" href="../CSS/ai-assistant.css">
+</head>
+
+<body>
+
+  <header class="nav">
+    <a class="brand" href="index.html">
+      <img src="../MATERIAL/favicon.png" alt="八桂">
+      <span class="brand-txt"><b>八桂</b><span>Guangxi</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="city.html">城市篇</a>
+      <a href="scenery.html">风景篇</a>
+      <a href="culture.html">人文篇</a>
+      <a href="food.html" class="active">美食篇</a>
+      <a href="message.html">留言板</a>
+    </nav>
+    <a class="nav-cta" href="login.html">登录</a>
+    <button class="burger" id="burger"><i></i><i></i></button>
+  </header>
+
+  <div class="menu" id="menu">
+    <a href="index.html">首页</a>
+    <a href="city.html">城市篇</a>
+    <a href="scenery.html">风景篇</a>
+    <a href="culture.html">人文篇</a>
+    <a href="food.html" class="active">美食篇</a>
+    <a href="message.html">留言板</a>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <span class="sec-index">FOOD</span>
+        <h1>美食<em>篇</em></h1>
+        <p>一碗螺蛳粉征服全国，桂林米粉百年传名——广西的味道，藏在街头巷尾的小锅里。</p>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <!-- 随机推荐区 -->
+      <div class="food-picker">
+        <div class="picker-head">
+          <span class="sec-index">RANDOM</span>
+          <h2>今天<em>吃什么</em></h2>
+          <p>选不出来？让八桂帮你决定——</p>
+        </div>
+
+        <!-- 横向滚动视口（老虎机） -->
+        <div class="picker-viewport" id="pickerViewport">
+          <div class="picker-track" id="pickerTrack"></div>
+        </div>
+
+        <!-- 中奖横幅（停稳后弹出） -->
+        <div class="picker-banner" id="pickerBanner">🎉 就决定是你了！</div>
+
+        <!-- 右侧信息 -->
+        <div class="picker-result" id="pickerResult">
+          <h3 id="pickerName">准备开摇…</h3>
+          <p class="picker-city" id="pickerCity">——</p>
+          <p class="picker-reason" id="pickerReason">点下方按钮，让命运帮你选一道广西美食</p>
+        </div>
+
+        <!-- 按钮区 -->
+        <div class="picker-btn-wrap">
+          <button class="btn btn-primary picker-btn" id="pickerBtn">🎲 帮我选一道</button>
+          <button class="btn btn-outline picker-reset" id="pickerReset" style="display: none;">🔄 换一个</button>
+        </div>
+      </div>
+
+      <div class="food-list">
+
+        <article class="food-card">
+          <div class="food-img">
+            <img data-src="../MATERIAL/螺蛳粉.JPG" alt="螺蛳粉">
+          </div>
+          <div class="food-body">
+            <span class="food-city">柳州</span>
+            <h3>螺蛳粉</h3>
+            <p>
+              柳州最具代表性的小吃，以酸笋、腐竹、花生、木耳、黄花菜等配料，
+              与螺蛳汤底的米粉组合而成。闻起来"臭"，吃起来香，
+              是无数人的深夜食堂。
+            </p>
+            <p>
+              螺蛳粉的灵魂在于酸笋——用当年新笋腌制，酸香扑鼻。
+              汤底用石螺、猪骨、香料熬制，鲜味浓郁。
+              螺蛳粉不仅在柳州街头巷尾随处可见，更已风靡全国，
+              成为广西美食的一张名片。
+            </p>
+            <div class="food-info">
+              <span>配料：酸笋、腐竹、花生</span>
+              <span>口味：辣、酸、鲜、爽</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="food-card">
+          <div class="food-img">
+            <img data-src="../MATERIAL/桂林米粉.JPG" alt="桂林米粉">
+          </div>
+          <div class="food-body">
+            <span class="food-city">桂林</span>
+            <h3>桂林米粉</h3>
+            <p>
+              桂林米粉以其独特的风味远近闻名。其做工考究，先将上等的籼米
+              磨浆、蒸煮、压丝而成。粉条具有洁白、细嫩、软滑、爽口的特点。
+              卤水的制作最讲究，各家有秘传配方。
+            </p>
+            <p>
+              桂林米粉的吃法多样——干拌粉先吃粉后喝汤，汤粉则连汤带粉一起吃。
+              配料有锅烧、牛肉、马肉、卤蛋等。桂林人一天的生活，
+              往往从一碗热气腾腾的米粉开始。
+            </p>
+            <div class="food-info">
+              <span>特点：卤水秘方</span>
+              <span>吃法：干拌、汤粉</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="food-card">
+          <div class="food-img">
+            <img data-src="../MATERIAL/老友粉.JPG" alt="老友粉">
+          </div>
+          <div class="food-body">
+            <span class="food-city">南宁</span>
+            <h3>老友粉</h3>
+            <p>
+              老友粉是南宁传统风味小吃，酸辣咸香，开胃解腻。
+              以酸笋、蒜末、豆豉、辣椒爆香后，加入高汤和米粉煮制。
+              传说起源于一位老友为感冒的朋友煮的一碗热汤面。
+            </p>
+            <p>
+              老友粉的"老友"二字，取自"老友记"之意。
+              南宁人聚餐、待客，往往少不了一碗老友粉。
+              酸辣的汤底能提神醒脑，是邕城最暖的味道。
+            </p>
+            <div class="food-info">
+              <span>特点：酸辣开胃</span>
+              <span>配料：酸笋、豆豉、辣椒</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="food-card">
+          <div class="food-img">
+            <img data-src="../MATERIAL/五色糯米饭.jpg" alt="五色糯米饭">
+          </div>
+          <div class="food-body">
+            <span class="food-city">壮族</span>
+            <h3>五色糯米饭</h3>
+            <p>
+              五色糯米饭是壮族最具代表性的传统美食，又称"乌饭"或"青精饭"，
+              用糯米、枫叶、红蓝草、密蒙花等天然植物汁液浸泡染色，
+              蒸制后呈现黑、红、黄、紫、白五种颜色，色彩斑斓，清香扑鼻。
+            </p>
+            <p>
+              每年农历三月初三或清明节，壮族家家户户都会制作五色糯米饭，
+              用于祭祀祖先、款待亲友、馈赠邻里。它既是壮族人的节日味道，
+              也是民族文化的活化石。糯米软糯香甜，带着植物的清香，
+              一口下去，就是整个壮乡的春天。
+            </p>
+            <div class="food-info">
+              <span>特点：天然植物染色</span>
+              <span>配料：枫叶、红蓝草、密蒙花</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-inner">
+      <div class="foot-info">
+        <a class="brand" href="index.html">
+          <img src="../MATERIAL/favicon.png" alt="八桂">
+          <span class="brand-txt"><b>八桂</b><span>Guangxi</span></span>
+        </a>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h4>导航</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="city.html">城市篇</a></li>
+            <li><a href="scenery.html">风景篇</a></li>
+            <li><a href="culture.html">人文篇</a></li>
+            <li><a href="food.html">美食篇</a></li>
+            <li><a href="message.html">留言板</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-meta">
+      © <span id="footerYear">2026</span> 八桂 · 广西文旅
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop">↑</button>
+  <script src="../JS/common.js"></script>
+  <script src="../JS/food.js"></script>
+  <script src="../JS/ai-assistant.js"></script>
+</body>
+
+</html>

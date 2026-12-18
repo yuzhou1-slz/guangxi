@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 · 八桂 </title>
+  <link rel="icon" href="../MATERIAL/favicon.png">
+  <link rel="stylesheet" href="../CSS/login.css">
+  <link rel="stylesheet" href="../CSS/ai-assistant.css">
+</head>
+
+<body>
+  <video class="video-bg" autoplay muted loop playsinline>
+    <source src="../MATERIAL/首页视频.MP4" type="video/mp4">
+  </video>
+  <div class="video-overlay"></div>
+  <header>
+    <img class="favicon" src="../MATERIAL/favicon.png" alt="八桂">
+    <span class="brand-name"><b>八桂</b><span>Guangxi</span></span>
+    <a class="register-link" href="register.html">还没有账号？注册</a>
+  </header>
+  <main>
+    <div class="login-border">
+      <h1 class="login-title">欢迎来到<em>广西</em></h1>
+      <p class="login-subtitle">登录后即可收藏行程、管理你的广西之旅</p>
+      <form class="login-form">
+        <label for="username">账号</label>
+        <input type="text" id="username" name="username" placeholder="请输入账号" required>
+        <span id="username-error" class="error-message"></span>
+        <label for="password">密码</label>
+        <div class="password-wrap">
+          <input type="password" id="password" name="password" placeholder="请输入密码" required>
+          <button type="button" class="eye" data-target="password" aria-label="显示密码">👁</button>
+        </div>
+        <span id="password-error" class="error-message"></span>
+        <div class="form-row">
+          <label for="remember">
+            <input type="checkbox" id="remember" name="remember">
+            记住密码
+          </label>
+          <a href="reset-password.html">忘记密码？</a>
+        </div>
+
+        <button type="submit">登录</button>
+      </form>
+    </div>
+  </main>
+  <footer class="site-footer">
+    © 2026 八桂 · 广西文旅 · 秀甲天下·壮美广西
+  </footer>
+  <script src="../JS/login.js"></script>
+  <script src="../JS/ai-assistant.js"></script>
+</body>
+
+</html>

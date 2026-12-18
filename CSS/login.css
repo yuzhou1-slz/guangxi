@@ -1,0 +1,350 @@
+/* ============================================
+   全局变量：颜色 / 字体 / 圆角
+   ============================================ */
+:root {
+  --bg: #f5f2ea;
+  /* 页面背景：暖奶色  */
+  --surface: #ffffff;
+  /* 卡片：纯白        */
+  --surface-2: #faf8f3;
+  /* 输入框底色        */
+  --ink: #1f2d27;
+  /* 主文字：深墨绿    */
+  --muted: #647269;
+  /* 次要文字          */
+  --faint: #9aa69e;
+  /* 弱化文字          */
+  --primary: #2d6a4f;
+  /* 主色：翠绿        */
+  --primary-light: #40916c;
+  /* 主色亮：翠绿浅    */
+  --accent: #e09f3e;
+  /* 点缀：暖金        */
+  --accent-soft: rgba(224, 159, 62, .18);
+  /* 点缀：暖金浅      */
+  --line: #e5dfd2;
+  /* 边框：浅米        */
+  --line-strong: #c9c0ab;
+  /* 边框：深米        */
+  --danger: #d64545;
+  /* 错误：红          */
+  --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --radius-sm: 10px;
+}
+
+/* ============================================
+   重置 & 基础
+   ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+}
+
+/* ============================================
+   视频背景 & 遮罩
+   ============================================ */
+.video-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.video-overlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(245, 242, 234, .45), rgba(255, 255, 255, .35));
+  z-index: -1;
+}
+
+/* ============================================
+   顶部 header
+   ============================================ */
+header {
+  height: 72px;
+  box-sizing: border-box;
+  background-color: rgba(255, 255, 255, .7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 36px;
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+
+.favicon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  border: 1px solid var(--line);
+  margin-right: 12px;
+}
+
+.brand-name b {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: 6px;
+  color: var(--ink);
+}
+
+.brand-name span {
+  display: block;
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--accent);
+}
+
+.register-link {
+  margin-left: auto;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color .3s, border-color .3s;
+}
+
+.register-link:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* ============================================
+   主区域 & 登录卡片
+   ============================================ */
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 0;
+  padding: 0 16px;
+  overflow: hidden;
+}
+
+.login-title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: 6px;
+  color: var(--ink);
+}
+
+em {
+  font-style: normal;
+  color: var(--primary);
+}
+
+.login-border {
+  position: relative;
+  width: 36vw;
+  max-width: 480px;
+  min-width: 380px;
+  box-sizing: border-box;
+  background-color: rgba(255, 255, 255, .4);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 48px 44px;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 6px 24px rgba(31, 45, 39, .08);
+  border: 1px solid rgba(255, 255, 255, .45);
+}
+
+/* 卡片顶部装饰线（伪元素） */
+.login-border::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background-color: var(--primary);
+  border-radius: 0 0 2px 2px;
+}
+
+.login-subtitle {
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin-top: 6px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* ============================================
+   表单
+   ============================================ */
+.login-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-form label {
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--ink);
+}
+
+.login-form input[type="text"],
+.login-form input[type="password"] {
+  width: 100%;
+  padding: 12px 14px;
+  margin-top: 6px;
+  background-color: rgba(255, 255, 255, .5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  box-sizing: border-box;
+  transition: border-color .3s, box-shadow .3s;
+}
+
+.login-form input[type="text"]::placeholder,
+.login-form input[type="password"]::placeholder {
+  color: var(--faint);
+}
+
+.login-form input[type="text"]:focus,
+.login-form input[type="password"]:focus {
+  outline: none;
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(64, 145, 108, .15);
+}
+
+/* 错误提示 */
+.error-message {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--danger);
+  min-height: 16px;
+}
+
+/* 记住密码 + 忘记密码 */
+.form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.form-row label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.form-row input[type="checkbox"] {
+  accent-color: var(--primary);
+  width: 16px;
+  height: 16px;
+}
+
+.login-form a {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color .3s;
+}
+
+.login-form a:hover {
+  color: var(--primary);
+}
+
+/* ---------- 密码显示/隐藏眼睛按钮 ---------- */
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 44px;   /* 给眼睛按钮留位置 */
+}
+
+.password-wrap .eye {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-top: 6px;       /* 跟 input 的 margin-top 对齐 */
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  opacity: .5;
+  transition: opacity .2s;
+}
+
+.password-wrap .eye:hover {
+  opacity: 1;
+}
+
+/* 登录按钮 */
+.login-form button[type="submit"] {
+  margin-top: 12px;
+  padding: 15px;
+  background-color: var(--primary);
+  color: #fff;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 6px;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: filter .3s, box-shadow .3s;
+}
+
+.login-form button[type="submit"]:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 6px 18px rgba(45, 106, 79, .3);
+}
+
+/* ============================================
+   页脚
+   ============================================ */
+.site-footer {
+  height: 48px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, .6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  flex-shrink: 0;
+}

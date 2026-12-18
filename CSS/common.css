@@ -1,0 +1,685 @@
+/* ---------- 0. 全局变量 ---------- */
+:root {
+  --bg: #f5f2ea;
+  --surface: #ffffff;
+  --surface-2: #faf8f3;
+  --ink: #1f2d27;
+  --muted: #647269;
+  --faint: #9aa69e;
+  --primary: #2d6a4f;
+  --primary-light: #40916c;
+  --accent: #e09f3e;
+  --line: #e5dfd2;
+  --line-strong: #c9c0ab;
+  --danger: #d64545;
+  --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --radius-sm: 10px;
+  --pad: clamp(20px, 5vw, 60px);
+}
+
+/* 1. 重置 & body 基础 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color .3s;
+}
+
+button {
+  font: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* =========================================================
+   2. <header class="nav">
+   HTML 顺序：.brand → .nav-links → .nav-cta → .burger
+   ========================================================= */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--pad);
+  background: transparent;
+  backdrop-filter: blur(0);
+  -webkit-backdrop-filter: blur(0);
+  border-bottom: 1px solid transparent;
+  transition: background .4s, backdrop-filter .4s, border-color .4s;
+}
+
+/* 滚动后导航变实 */
+.nav.scrolled {
+  background: rgba(255, 255, 255, .85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+
+/* hero 上导航文字变白 */
+.nav.on-hero .brand-txt b,
+.nav.on-hero .nav-links a {
+  color: rgba(255, 255, 255, .9);
+}
+
+.nav.on-hero .nav-links a:hover,
+.nav.on-hero .nav-links a.active {
+  color: #fff;
+}
+
+.nav.on-hero .nav-cta {
+  background: rgba(255, 255, 255, .2);
+  backdrop-filter: blur(8px);
+}
+
+/* hero 上且滚动后，导航变回正常色 */
+.nav.on-hero.scrolled .brand-txt b,
+.nav.on-hero.scrolled .nav-links a {
+  color: var(--ink);
+}
+
+.nav.on-hero.scrolled .nav-links a:hover,
+.nav.on-hero.scrolled .nav-links a.active {
+  color: var(--primary);
+}
+
+.nav.on-hero.scrolled .nav-cta {
+  background: var(--primary);
+  backdrop-filter: none;
+}
+
+/* --- 2.1 .brand --- */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+}
+
+.brand img {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+
+.brand-txt b {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: 6px;
+  color: var(--ink);
+}
+
+.brand-txt span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--accent);
+}
+
+/* --- 2.2 .nav-links --- */
+.nav-links {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  justify-content: space-evenly;
+  padding: 0 20px;
+}
+
+.nav-links a {
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  padding: 8px 4px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--primary);
+}
+
+/* --- 2.3 .nav-cta（登录按钮） --- */
+.nav-cta {
+  padding: 10px 24px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  letter-spacing: 2px;
+  transition: filter .3s;
+}
+
+.nav-cta:hover {
+  filter: brightness(1.1);
+}
+
+/* --- 2.3b .user-menu（已登录时的用户头像+下拉菜单） --- */
+.user-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  padding: 4px 10px 4px 4px;
+  border-radius: 999px;
+  transition: background .3s;
+}
+
+.user-menu:hover {
+  background: rgba(0, 0, 0, .06);
+}
+
+.user-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--serif);
+}
+
+.user-name {
+  font-size: 13px;
+  color: var(--ink);
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-caret {
+  font-size: 10px;
+  color: var(--muted);
+  transition: transform .3s;
+}
+
+.user-menu.open .user-caret {
+  transform: rotate(180deg);
+}
+
+.user-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  min-width: 180px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .1);
+  padding: 6px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity .25s, transform .25s, visibility .25s;
+  z-index: 100;
+}
+
+.user-menu.open .user-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.user-dropdown-head {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 6px;
+}
+
+.user-dropdown-head .name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  font-family: var(--serif);
+}
+
+.user-dropdown-head .phone {
+  font-size: 11px;
+  color: var(--faint);
+  margin-top: 2px;
+}
+
+.user-dropdown a,
+.user-dropdown button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background .2s;
+  font-family: inherit;
+}
+
+.user-dropdown a:hover,
+.user-dropdown button:hover {
+  background: var(--surface-2);
+  color: var(--primary);
+}
+
+.user-dropdown .logout-btn {
+  color: #c0392b;
+}
+
+/* --- 2.4 .burger（移动端汉堡按钮） --- */
+.burger {
+  display: none;
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.burger i {
+  position: absolute;
+  left: 11px;
+  width: 18px;
+  height: 2px;
+  background: var(--ink);
+  border-radius: 2px;
+}
+
+.burger i:nth-child(1) {
+  top: 16px;
+}
+
+.burger i:nth-child(2) {
+  top: 22px;
+}
+
+body.menu-open .burger i:nth-child(1) {
+  transform: translateY(3px) rotate(45deg);
+}
+
+body.menu-open .burger i:nth-child(2) {
+  transform: translateY(-3px) rotate(-45deg);
+}
+
+/* =========================================================
+   3. <div class="menu" id="menu">（移动端全屏菜单）
+   ========================================================= */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 var(--pad);
+  background: rgba(255, 255, 255, .97);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .4s, visibility .4s;
+}
+
+body.menu-open .menu {
+  opacity: 1;
+  visibility: visible;
+}
+
+.menu a {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--serif);
+  font-size: 22px;
+  color: var(--muted);
+}
+
+.menu a:hover {
+  color: var(--primary);
+}
+
+/* =========================================================
+   4. 通用组件（.wrap / .sec-head / .btn）
+   ========================================================= */
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px var(--pad);
+}
+
+.sec-head {
+  margin-bottom: 40px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sec-index {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--accent);
+}
+
+.sec-head h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  letter-spacing: 3px;
+  color: var(--ink);
+}
+
+.sec-head h2 em {
+  font-style: normal;
+  color: var(--primary);
+}
+
+/* 按钮 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  letter-spacing: 2px;
+  transition: filter .3s, transform .3s;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+}
+
+.btn-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* =========================================================
+   5. <section class="page-hero">（内页头部）
+   ========================================================= */
+.page-hero {
+  position: relative;
+  min-height: 40vh;
+  display: flex;
+  align-items: flex-end;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.page-hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 100px var(--pad) 50px;
+}
+
+.page-hero-inner h1 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: 4px;
+  color: var(--ink);
+}
+
+.page-hero-inner h1 em {
+  font-style: normal;
+  color: var(--primary);
+}
+
+.page-hero-inner p {
+  max-width: 48ch;
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* =========================================================
+   6. <footer>
+   ========================================================= */
+footer {
+  padding: 40px var(--pad) 20px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.foot-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+/* 6.1 左栏品牌信息 */
+.foot-info {
+  flex-shrink: 0;
+}
+
+.foot-info p {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--muted);
+  max-width: 32ch;
+}
+
+/* 6.2 右栏导航 */
+.foot-links {
+  flex: 1;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.foot-col {
+  flex: 1;
+}
+
+.foot-col h4 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: var(--ink);
+  text-align: center;
+}
+
+.foot-col ul {
+  list-style: none;
+  display: flex;
+  justify-content: space-evenly;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.foot-col a {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.foot-col a:hover {
+  color: var(--primary);
+}
+
+/* 6.3 底部版权 */
+.foot-meta {
+  max-width: 1200px;
+  margin: 32px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--faint);
+}
+
+/* =========================================================
+   7. <button class="back-top" id="backTop">
+   ========================================================= */
+.back-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 50;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity .3s, visibility .3s, transform .3s;
+  box-shadow: 0 4px 12px rgba(31, 45, 39, .1);
+}
+
+.back-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-top:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* =========================================================
+   8. 图片放大 Lightbox（JS 动态创建 .lightbox）
+   ========================================================= */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, .85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s, visibility .3s;
+}
+
+.lightbox.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox img {
+  max-width: 88%;
+  max-height: 84vh;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+  transform: scale(.94);
+  transition: transform .3s;
+}
+
+.lightbox.open img {
+  transform: scale(1);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 28px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 36px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: .7;
+  transition: opacity .2s;
+}
+
+.lightbox-close:hover {
+  opacity: 1;
+}
+
+/* ---------- 鼠标跟随圆形放大镜 ---------- */
+.zoom-lens {
+  position: fixed;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, .8);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+  pointer-events: none;      /* 不挡鼠标事件 */
+  z-index: 150;
+  display: none;
+  background-repeat: no-repeat;
+}
+
+/* =========================================================
+   9. 响应式（最后）
+   ========================================================= */
+@media (max-width: 860px) {
+  .nav-links {
+    display: none;
+  }
+
+  .burger {
+    display: block;
+  }
+
+  .foot-inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .foot-col ul {
+    flex-wrap: wrap;
+  }
+}

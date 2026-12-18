@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>留言板 · 八桂广西</title>
+  <link rel="icon" href="../MATERIAL/favicon.png">
+  <link rel="stylesheet" href="../CSS/common.css">
+  <link rel="stylesheet" href="../CSS/message.css">
+  <link rel="stylesheet" href="../CSS/ai-assistant.css">
+</head>
+
+<body>
+
+  <header class="nav">
+    <a class="brand" href="index.html">
+      <img src="../MATERIAL/favicon.png" alt="八桂">
+      <span class="brand-txt"><b>八桂</b><span>Guangxi</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="city.html">城市篇</a>
+      <a href="scenery.html">风景篇</a>
+      <a href="culture.html">人文篇</a>
+      <a href="food.html">美食篇</a>
+      <a href="message.html" class="active">留言板</a>
+    </nav>
+    <a class="nav-cta" href="login.html">登录</a>
+    <button class="burger" id="burger"><i></i><i></i></button>
+  </header>
+
+  <div class="menu" id="menu">
+    <a href="index.html">首页</a>
+    <a href="city.html">城市篇</a>
+    <a href="scenery.html">风景篇</a>
+    <a href="culture.html">人文篇</a>
+    <a href="food.html">美食篇</a>
+    <a href="message.html" class="active">留言板</a>
+  </div>
+
+  <main>
+    <!-- 头部 -->
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <span class="sec-index">MESSAGE</span>
+        <h1>留言<em>板</em></h1>
+        <p>走过广西的山山水水，总有一句话想说——留下你的足迹与感受。</p>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="sec-head">
+        <span class="sec-index">01 / 留言区</span>
+        <h2>八桂<em>留言板</em></h2>
+      </div>
+
+      <!-- 顶部装饰：小贴士 + 统计条 -->
+      <div class="msg-deco">
+        <div class="msg-tip">
+          <span class="tip-icon">💡</span>
+          <div>
+            <p class="tip-title">今日小贴士</p>
+            <p class="tip-text">三月三歌圩那天，整个广西都在对歌——提前一周订住宿</p>
+          </div>
+        </div>
+        <div class="msg-stats">
+          <div class="stat-item">
+            <b id="statTotal">0</b>
+            <span>条留言</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <b id="statUsers">0</b>
+            <span>位旅人</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 未登录时看到：提示 + 去登录按钮 -->
+      <div class="msg-login-prompt" id="loginPrompt">
+        <p>登录后才能留言哦～</p>
+        <a class="btn btn-primary" href="login.html">去登录</a>
+      </div>
+
+      <!-- 已登录时看到：留言表单 -->
+      <div class="msg-form-wrap" id="formWrap" style="display: none;">
+        <p class="msg-welcome">你好，<b id="welcomeName"></b>！说点什么吧（200 字以内）</p>
+        <form id="msgForm">
+          <textarea id="msgText" placeholder="写下你对广西的印象、旅行建议或想说的话……" maxlength="200" rows="4"></textarea>
+          <div class="msg-form-foot">
+            <span class="msg-count" id="msgCount">0 / 200</span>
+            <button type="submit" class="btn btn-primary">发表留言</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- 留言列表（JS 渲染） -->
+      <div class="msg-list" id="msgList"></div>
+
+      <!-- 话题推荐 -->
+      <div class="msg-topics">
+        <p class="topics-title">🔥 最近大家在聊</p>
+        <div class="topics-tags">
+          <span>#桂林山水</span>
+          <span>#螺蛳粉</span>
+          <span>#三月三</span>
+          <span>#涠洲岛</span>
+          <span>#龙脊梯田</span>
+          <span>#德天瀑布</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-inner">
+      <div class="foot-info">
+        <a class="brand" href="index.html">
+          <img src="../MATERIAL/favicon.png" alt="八桂">
+          <span class="brand-txt"><b>八桂</b><span>Guangxi</span></span>
+        </a>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h4>导航</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="city.html">城市篇</a></li>
+            <li><a href="scenery.html">风景篇</a></li>
+            <li><a href="culture.html">人文篇</a></li>
+            <li><a href="food.html">美食篇</a></li>
+            <li><a href="message.html">留言板</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-meta">
+      © <span id="footerYear">2026</span> 八桂 · 广西文旅
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop">↑</button>
+  <script src="../JS/common.js"></script>
+  <script src="../JS/message.js"></script>
+  <script src="../JS/ai-assistant.js"></script>
+</body>
+
+</html>
