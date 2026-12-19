@@ -35,6 +35,7 @@ const gameOpts = document.getElementById('gameOptions');
 let currentList = [];   // 本局题目（打乱后的 5 题）
 let index = 0;          // 当前第几题（0-4）
 let score = 0;         // 得分
+let resultLayer = null; // 结果覆盖层（一局结束时新建、再来一局时删掉）
 
 /* ---------- 工具：打乱数组 ---------- */
 function shuffle(arr) {
@@ -48,6 +49,18 @@ function shuffle(arr) {
 
 /* ---------- 开始一局 ---------- */
 function startGame() {
+  // 先把上一局的结果覆盖层删掉，让原题区重新显示出来
+  if (resultLayer) {
+    resultLayer.remove();
+    resultLayer = null;
+
+    // showResult 藏起来的题区，这里全部恢复显示
+    gameStatus.style.display = '';
+    gameImg.closest('.game-img-wrap').style.display = '';
+    gameQ.style.display = '';
+    gameOpts.style.display = '';
+  }
+
   currentList = shuffle(QUESTIONS).slice(0, TOTAL);   // 随机抽 5 题
   index = 0;
   score = 0;
@@ -119,15 +132,24 @@ function showResult() {
   else if (score >= 3) comment = '👍 还不错，多来几轮就熟了';
   else comment = '💪 再接再厉，八桂等着你';
 
-  gameBox.innerHTML = `
-    <div class="game-result">
-      <h3>本局结束</h3>
-      <div class="score">${score} <span style="font-size:24px;color:var(--muted)">/ ${TOTAL}</span></div>
-      <p>${comment}</p>
-      <div class="best">历史最高分：${newBest}${newBest > best ? '（新纪录！）' : ''}</div>
-      <button class="game-btn" id="gameAgain">🔄 再来一局</button>
-    </div>
+  // 用覆盖层的方式出结果：题区节点本身一个都不删，
+  // 这样下次 startGame → showQuestion 写回的节点永远还在文档里
+  resultLayer = document.createElement('div');
+  resultLayer.className = 'game-result';
+  resultLayer.innerHTML = `
+    <h3>本局结束</h3>
+    <div class="score">${score} <span style="font-size:24px;color:var(--muted)">/ ${TOTAL}</span></div>
+    <p>${comment}</p>
+    <div class="best">历史最高分：${newBest}${newBest > best ? '（新纪录！）' : ''}</div>
+    <button class="game-btn" id="gameAgain">🔄 再来一局</button>
   `;
+  gameBox.appendChild(resultLayer);
+
+  // 把原来的题目区（信息栏/图/题/选项）藏起来，只留结果
+  gameStatus.style.display = 'none';
+  gameImg.closest('.game-img-wrap').style.display = 'none';
+  gameQ.style.display = 'none';
+  gameOpts.style.display = 'none';
 
   document.getElementById('gameAgain').addEventListener('click', startGame);
 }
